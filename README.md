@@ -3,14 +3,14 @@ Snakemake pipeline to perform amyloid prediction on a set of proteins in fasta f
 ## Usage
 Put the target files with the extension ".faa" in the folder samples and run:
 
-`snakemake --use-conda -j <cores>`
+`snakemake -j <cores>`
 ## Requirements
 - Snakemake, with pandas and biopython available in the environment it runs from
-- R, with [AmyloGram](https://github.com/michbur/AmyloGram) and
-  [APPNN](https://cran.r-project.org/web/packages/appnn/index.html). The
-  AmyloGram step uses the R installation Snakemake is started from, so install
-  AmyloGram and the tidyverse there, for example with
-  `R -e 'install.packages("AmyloGram", repos="https://cloud.r-project.org")'`.
+- R with the tidyverse, seqinr, [AmyloGram](https://github.com/michbur/AmyloGram)
+  and [APPNN](https://cran.r-project.org/web/packages/appnn/index.html), for
+  example with `install.packages(c("tidyverse", "seqinr", "AmyloGram", "appnn"))`.
+  AmyloGram and APPNN are not available from conda, so the pipeline uses the R
+  installation Snakemake is started from.
 - [TANGO](http://tango.crg.es) for the aggregation scores. The binary included
   in `scripts/` is a macOS x86-64 build and will not run on Linux or on Apple
   silicon; request the build for your platform from the TANGO site and point

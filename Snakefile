@@ -37,8 +37,6 @@ rule appnn:
         "samples/{sample}.faa"
     output:
        temp("results/{sample}_appnn.csv")
-    conda:
-        "envs/appnn.yaml"
     script:
         "scripts/appnn.R"
 
@@ -47,8 +45,6 @@ rule tango:
         "samples/{sample}.faa"
     output:
         temp("results/{sample}_tango.csv")
-    conda:
-        "envs/tango.yaml"
     script:
         "scripts/tango.py"
 rule merge:
