@@ -7,9 +7,9 @@ Put the target files with the extension ".faa" in the folder samples and run:
 ## Requirements
 - Snakemake, with pandas and biopython available in the environment it runs from
 - R, with [AmyloGram](https://github.com/michbur/AmyloGram) and
-  [APPNN](https://cran.r-project.org/web/packages/appnn/index.html). Neither is
-  packaged for conda, so install them into the environments created by
-  `--use-conda`, for example with
+  [APPNN](https://cran.r-project.org/web/packages/appnn/index.html). The
+  AmyloGram step uses the R installation Snakemake is started from, so install
+  AmyloGram and the tidyverse there, for example with
   `R -e 'install.packages("AmyloGram", repos="https://cloud.r-project.org")'`.
 - [TANGO](http://tango.crg.es) for the aggregation scores. The binary included
   in `scripts/` is a macOS x86-64 build and will not run on Linux or on Apple

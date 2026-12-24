@@ -6,11 +6,13 @@ import sys
 import pandas as pd
 from Bio import SeqIO
 
-# The TANGO executable sits next to this script. The binary shipped here is a
-# macOS x86-64 build; on any other platform put the matching build from
-# http://tango.crg.es in its place, or point TANGO_BIN at it.
+# The TANGO executable sits next to this script. Snakemake runs a temporary
+# copy of the script, so the original location comes from snakemake.scriptdir.
+# The binary shipped here is a macOS x86-64 build; on any other platform put
+# the matching build from http://tango.crg.es in its place, or point TANGO_BIN
+# at it.
 TANGO = os.environ.get(
-    "TANGO_BIN", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tango2_3_1")
+    "TANGO_BIN", os.path.join(snakemake.scriptdir, "tango2_3_1")
 )
 
 NO_RESULT = " NA NA NA NA NA NA"

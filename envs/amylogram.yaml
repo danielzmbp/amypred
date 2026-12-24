@@ -1,8 +1,0 @@
-channels:
-  - conda-forge
-  - bioconda
-dependencies:
-  - r-base
-  - r-tidyverse
-# AmyloGram is not packaged for conda; install it inside this environment with
-#   R -e 'install.packages("AmyloGram", repos="https://cloud.r-project.org")'

@@ -29,8 +29,6 @@ rule amylogram:
     output:
         temp("results/{sample}_amylogram.csv")
     threads: 6
-    conda:
-        "envs/amylogram.yaml"
     script:
         "scripts/amylogram.R"
 
