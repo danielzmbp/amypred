@@ -10,12 +10,14 @@ library(tidyverse)
 fasta <- seqinr::read.fasta(snakemake@input[[1]], 
   seqtype = "AA", seqonly = TRUE)
 
-results <- vector()
+# one row per sequence, so that the results stay aligned with the other
+# predictors even when the last sequences are skipped
+results <- rep(NA_real_, length(fasta))
 
 # run only those that don't contain X
 # as this will throw an error
 
-for (i in 1:length(fasta)){
+for (i in seq_along(fasta)){
         if(grepl("X",fasta[i])==FALSE){
             t <- appnn(fasta[i])
             results[i] <- t[1][[1]]$overall
