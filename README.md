@@ -2,12 +2,19 @@
 Snakemake pipeline to perform amyloid prediction on a set of proteins in fasta format.
 ## Usage
 Put the target files with the extension ".faa" in the folder samples and run:
-`snakemake -j <cores>`
+
+`snakemake --use-conda -j <cores>`
 ## Requirements
-- Snakemake
-- R
-- [AmyloGram](https://github.com/michbur/AmyloGram)
-- [APPNN](https://cran.r-project.org/web/packages/appnn/index.html)
+- Snakemake, with pandas and biopython available in the environment it runs from
+- R, with [AmyloGram](https://github.com/michbur/AmyloGram) and
+  [APPNN](https://cran.r-project.org/web/packages/appnn/index.html). Neither is
+  packaged for conda, so install them into the environments created by
+  `--use-conda`, for example with
+  `R -e 'install.packages("AmyloGram", repos="https://cloud.r-project.org")'`.
+- [TANGO](http://tango.crg.es) for the aggregation scores. The binary included
+  in `scripts/` is a macOS x86-64 build and will not run on Linux or on Apple
+  silicon; request the build for your platform from the TANGO site and point
+  `TANGO_BIN` at it.
 ## Output
 The output is created in the results folder and consists of a ".csv" file where the rows are the proteins in the file and the columns the prediction scores.
 ## References

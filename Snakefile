@@ -29,6 +29,8 @@ rule amylogram:
     output:
         temp("results/{sample}_amylogram.csv")
     threads: 6
+    conda:
+        "envs/amylogram.yaml"
     script:
         "scripts/amylogram.R"
 
@@ -47,6 +49,8 @@ rule tango:
         "samples/{sample}.faa"
     output:
         temp("results/{sample}_tango.csv")
+    conda:
+        "envs/tango.yaml"
     script:
         "scripts/tango.py"
 rule merge:
@@ -65,5 +69,14 @@ rule merge:
 
         for att,value in input.items():
             read_fasta(value)
+
+        # the predictors return one row per sequence, in input order, so the
+        # columns are joined by position: stop rather than silently misalign
+        lengths = {len(df) for df in s}
+        if len(lengths) > 1:
+            raise ValueError(
+                f"The predictors returned different numbers of rows ({sorted(lengths)}); "
+                "the results cannot be merged by position."
+            )
 
         pd.concat(s,axis=1).set_index("name").to_csv(output.out)
